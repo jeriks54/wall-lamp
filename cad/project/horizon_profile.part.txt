@@ -1,0 +1,13 @@
+partdown 3
+part "Horizon aluminium profiles" {
+  material "6061-T6"
+  color "#c9ccd0"
+  bought
+  // Carry the heat away from the plastic
+  sketch side_view on yz(-142.8 mm) {
+    top_strip = polygon([[-7.928 mm, 45.285 mm], [-22.072 mm, 54.715 mm], [-20.963 mm, 56.379 mm], [-6.818 mm, 46.949 mm]])
+    both = top_strip + mirror(top_strip, across: x)
+  }
+  strips = extrude(side_view, 285.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Seam diffuser" {
+  material "PETG"
+  color "#fbfaf6"
+  made by print
+  or made by saw, material "Acrylic"
+  // Slides behind both boards
+  sketch flange_plan on xz(27.5 mm) { flange = rect(33 mm, 224 mm, center: [0, 10 mm]) }
+  flange = extrude(flange_plan, 2 mm)
+  // Set back from the front, so the oak edges catch the light
+  sketch nose_plan on xz(27.5 mm) { nose = rect(13.6 mm, 224 mm, center: [0, 10 mm]) }
+  nose = extrude(nose_plan, 8.5 mm)
+  // Thin enough for the light to come through
+  sketch hollow_plan on xz(34.8 mm) { inside = rect(11 mm, 220 mm, center: [0, 10 mm]) }
+  hollow = cut(hollow_plan, depth: 9 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

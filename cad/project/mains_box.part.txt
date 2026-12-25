@@ -1,0 +1,12 @@
+partdown 3
+part "Closed 230 V compartment" {
+  material "PETG"
+  color "#f4f3ef"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  param upright: count = 0 in 0..1 "Stands on end"
+  // rough: space kept for the 230 V joints and cable clamp, not designed yet
+  sketch plan on xz(3 mm) { box = rect(40 mm + upright * 5 mm, 45 mm - upright * 5 mm) }
+  box = extrude(plan, 22 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

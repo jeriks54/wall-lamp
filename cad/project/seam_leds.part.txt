@@ -1,0 +1,10 @@
+partdown 3
+part "Seam LED strip" {
+  material "LED strip" (density: 1500 kg/m3)
+  color "#ffe9c4"
+  bought
+  // One strip deep behind the diffuser
+  sketch strip_plan on xz(5 mm) { strip = rect(15 mm, 214.2 mm, center: [0, 10 mm]) }
+  strip = extrude(strip_plan, 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

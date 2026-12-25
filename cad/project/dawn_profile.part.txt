@@ -1,0 +1,10 @@
+partdown 3
+part "Dawn aluminium profile" {
+  material "6061-T6"
+  color "#c9ccd0"
+  bought
+  // Carries the heat away from the plastic
+  sketch side_view on yz(-142.8 mm) { top_strip = polygon([[-16.617 mm, 57.502 mm], [-32.111 mm, 64.498 mm], [-31.288 mm, 66.320 mm], [-15.794 mm, 59.325 mm]]) }
+  strips = extrude(side_view, 285.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

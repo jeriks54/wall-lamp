@@ -1,0 +1,10 @@
+partdown 3
+part "Fins LED strips" {
+  material "LED strip" (density: 1500 kg/m3)
+  color "#ffe9c4"
+  bought
+  // One strip behind each gap between fins
+  sketch strip_plan on xz(32 mm) { strips = repeat(rect(15 mm, 214.2 mm), at: row(from: [-60 mm, 0], to: [60 mm, 0], count: 5)) }
+  strips = extrude(strip_plan, 2.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

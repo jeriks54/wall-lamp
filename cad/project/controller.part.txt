@@ -1,0 +1,11 @@
+partdown 3
+part "Controller" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  bought
+  param upright: count = 0 in 0..1 "Stands on end"
+  // rough: board with its terminals, height is unclear
+  sketch plan on xz(4 mm) { board = rect(50 mm - upright * 10 mm, 40 mm + upright * 10 mm) }
+  board = extrude(plan, 25 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

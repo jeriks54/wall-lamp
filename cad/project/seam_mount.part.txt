@@ -1,0 +1,34 @@
+partdown 3
+part "Seam mount" {
+  material "PETG"
+  color "#f4f3ef"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "Lower or upper half"
+  param wall = 3 mm in 2..4 mm "Wall thickness"
+  // Shallow box, set in from the oak so it stays out of sight
+  sketch box_plan on xz { outline = polygon([[-100 mm, -146 mm], [-10 mm, -146 mm], [-10 mm, -106 mm], [52 mm, -106 mm], [52 mm, 126 mm], [-100 mm, 126 mm]]) }
+  tray = extrude(box_plan, 30 mm)
+  hollow = shell(open: tray.front, wall: wall)
+  // White walls that keep the light in the seam
+  sketch light_walls on xz(1 mm) {
+    a = rect(2.4 mm, 230 mm, center: [-18 mm, 10 mm])
+    b = rect(2.4 mm, 230 mm, center: [18 mm, 10 mm])
+    c = rect(36 mm, 2.4 mm, center: [0, -104.8 mm])
+  }
+  light_box = extrude(light_walls, 26 mm)
+  // Solid posts that carry the boards' screws
+  sketch post_plan on xz(1 mm) { posts = repeat(circle(d: 9 mm), at: [[-42 mm, -134 mm], [-42 mm, 112 mm], [36 mm, -92 mm], [36 mm, 112 mm]]) }
+  posts = extrude(post_plan, 29 mm)
+  screws = hole(tray.back, at: [[42 mm, -134 mm], [42 mm, 112 mm], [-36 mm, -92 mm], [-36 mm, 112 mm]], d: 4.2 mm, counterbore_d: 8.5 mm, counterbore_depth: 5 mm)
+  // Hangs on two wall screws
+  sketch key_plan on xz { keys = repeat(circle(d: 9 mm) + slot(from: [0, 0], to: [0, 11 mm], width: 4.5 mm), at: [[-46 mm, 70 mm], [36 mm, 70 mm]]) }
+  keyholes = cut(key_plan)
+  // The lamp cable leaves underneath
+  sketch cable_plan on xy(-136 mm) { hole = circle(d: 7 mm, center: [-72 mm, -14 mm]) }
+  cable_hole = cut(cable_plan, depth: 20 mm)
+  // Cut in two to fit a common printer bed
+  sketch half_plan on xz { keep_box = rect(200 mm, 200 mm, center: [0, half * 200 mm - 110 mm]) }
+  one_half = cut(half_plan, outside: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

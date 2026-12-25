@@ -1,0 +1,10 @@
+partdown 3
+part "Moon LED strip" {
+  material "LED strip" (density: 1500 kg/m3)
+  color "#ffe9c4"
+  bought
+  // One strip bent round the drum
+  sketch ring_plan on xz(6.5 mm) { ring = circle(d: 262 mm) - circle(d: 259 mm) }
+  strip = extrude(ring_plan, 15 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
