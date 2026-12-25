@@ -1,0 +1,21 @@
+partdown 3
+part "Tall board" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c39a63"
+  made by saw then router then grind
+  or made by cnc_router
+  param width = 300 mm in 296..600 mm "Board width"
+  param height = 160 mm in 150..220 mm "Board height"
+  // rough: thought to be 12 mm, measure the shelf first
+  param thick = 12 mm in 10..20 mm "Shelf thickness"
+  param bevel = 7 mm in 0..9 mm "Bevel on the back edge"
+  param skin = 4 mm in 3..6 mm "Oak left over the touch pad"
+  // One piece of shelf, later turned to stand upright
+  sketch face_plan on xz(30 mm) { outline = rect(width, height, corner: 2 mm) }
+  board = extrude(face_plan, thick)
+  // Bevelled behind, so only a thin edge shows
+  back_bevel = chamfer(edges(board.back, board.sides), bevel)
+  // Thins the oak from behind so touch works through it
+  touch_pocket = hole(board.back, at: [-105 mm, 0], d: 32 mm, depth: thick - skin)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

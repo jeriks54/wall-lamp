@@ -1,0 +1,26 @@
+partdown 3
+part "Fins mount" {
+  material "PETG"
+  color "#f4f3ef"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "Lower or upper half"
+  param wall = 3 mm in 2..4 mm "Wall thickness"
+  sketch box_plan on xz { outline = rect(168 mm, 282 mm, corner: 8 mm) }
+  tray = extrude(box_plan, 51 mm)
+  hollow = shell(open: tray.front, wall: wall)
+  // One post behind each end of each fin
+  sketch post_plan on xz(1 mm) { posts = repeat(circle(d: 9 mm), at: grid(center: [0, 0], count: [6, 2], step: [30 mm, 264 mm])) }
+  posts = extrude(post_plan, 50 mm)
+  screws = hole(tray.back, at: grid(center: [0, 0], count: [6, 2], step: [30 mm, 264 mm]), d: 4.2 mm, counterbore_d: 8.5 mm, counterbore_depth: 5 mm)
+  // Hangs on two wall screws
+  sketch key_plan on xz { keys = repeat(circle(d: 9 mm) + slot(from: [0, 0], to: [0, 11 mm], width: 4.5 mm), at: [[-55 mm, 90 mm], [55 mm, 90 mm]]) }
+  keyholes = cut(key_plan)
+  // The lamp cable leaves underneath
+  sketch cable_plan on xy(-130 mm) { hole = circle(d: 7 mm, center: [-60 mm, -14 mm]) }
+  cable_hole = cut(cable_plan, depth: 20 mm)
+  // Cut in two to fit a common printer bed
+  sketch half_plan on xz { keep_box = rect(200 mm, 200 mm, center: [0, half * 200 mm - 100 mm]) }
+  one_half = cut(half_plan, outside: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

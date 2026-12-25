@@ -1,0 +1,16 @@
+partdown 3
+part "Fins diffuser" {
+  material "PETG"
+  color "#fbfaf6"
+  made by print
+  or made by saw, material "Acrylic"
+  param half: count = 0 in 0..1 "Lower or upper half"
+  // A plain white panel that glows between the fins
+  sketch panel_plan on xz(51 mm) { panel = rect(168 mm, 282 mm, corner: 8 mm) }
+  panel = extrude(panel_plan, 2 mm)
+  screws = hole(panel.front, at: grid(center: [0, 0], count: [6, 2], step: [30 mm, 264 mm]), d: 4.2 mm)
+  // Cut in two to fit a common printer bed
+  sketch half_plan on xz { keep_box = rect(200 mm, 200 mm, center: [0, half * 200 mm - 100 mm]) }
+  one_half = cut(half_plan, outside: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

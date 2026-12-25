@@ -1,0 +1,23 @@
+partdown 3
+part "Dawn board" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c39a63"
+  made by saw then router then grind
+  or made by cnc_router
+  param width = 300 mm in 296..600 mm "Board width"
+  param height = 180 mm in 175..220 mm "Board height"
+  // rough: thought to be 12 mm, measure the shelf first
+  param thick = 12 mm in 10..20 mm "Shelf thickness"
+  param skin = 4 mm in 3..6 mm "Oak left over the touch pad"
+  // Leans out from the wall, almost touching it at the foot
+  let lean = 15 deg
+  let foot = [-8 mm, -80 mm]
+  let head = [foot[0] - height * sin(lean), foot[1] + height * cos(lean)]
+  sketch side_view on yz(-width / 2) {
+    section = polygon([foot, head, [head[0] - thick * cos(lean), head[1] - thick * sin(lean)], [foot[0] - thick * cos(lean), foot[1] - thick * sin(lean)]])
+  }
+  board = extrude(side_view, width)
+  // Thins the oak from behind so touch works through it
+  touch_pocket = hole(board.side(section.edge[0]), at: [100 mm, -17.378 mm, -45 mm], d: 32 mm, depth: thick - skin)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

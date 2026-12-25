@@ -1,0 +1,10 @@
+partdown 3
+part "Dawn LED strip" {
+  material "LED strip" (density: 1500 kg/m3)
+  color "#ffe9c4"
+  bought
+  // One strip along the top edge only
+  sketch side_view on yz(-142.8 mm) { top_strip = polygon([[-16.706 mm, 59.737 mm], [-30.377 mm, 65.909 mm], [-29.554 mm, 67.732 mm], [-15.883 mm, 61.559 mm]]) }
+  strips = extrude(side_view, 285.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "LED driver" {
+  material "Epoxy" (density: 1500 kg/m3)
+  color "#e2e2df"
+  bought
+  param upright: count = 0 in 0..1 "Stands on end"
+  // rough: size of the proposed 20 W driver, not chosen yet
+  sketch plan on xz(3 mm) { body = rect(103 mm - upright * 67.5 mm, 35.5 mm + upright * 67.5 mm) }
+  body = extrude(plan, 16.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

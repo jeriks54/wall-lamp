@@ -1,0 +1,10 @@
+partdown 3
+part "Moon aluminium band" {
+  material "6061-T6"
+  color "#c9ccd0"
+  bought
+  // Carries the heat away from the plastic
+  sketch ring_plan on xz(5.5 mm) { ring = circle(d: 259 mm) - circle(d: 256 mm) }
+  strip = extrude(ring_plan, 17 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

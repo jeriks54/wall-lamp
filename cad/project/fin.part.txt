@@ -1,0 +1,16 @@
+partdown 3
+part "Fin" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c39a63"
+  made by saw then router then grind
+  or made by cnc_router
+  param depth = 42 mm in 20..80 mm "Fin depth"
+  param height = 300 mm in 290..500 mm "Fin height"
+  // rough: thought to be 12 mm, measure the shelf first
+  param thick = 12 mm in 10..20 mm "Shelf thickness"
+  sketch side_plan on xz(53 mm) { outline = rect(thick, height) }
+  fin = extrude(side_plan, depth)
+  // Rounded front edge, pleasant to touch
+  soft_front = fillet(edges(fin.front, fin.left + fin.right), 3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

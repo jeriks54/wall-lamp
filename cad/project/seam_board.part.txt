@@ -1,0 +1,22 @@
+partdown 3
+part "Seam board" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c39a63"
+  made by saw then router then grind
+  or made by cnc_router
+  param width = 95 mm in 40..160 mm "Board width"
+  param height = 280 mm in 200..800 mm "Board height"
+  param low = -150 mm in -400..0 mm "Height of its lower end"
+  param side: count = -1 in -1..1 "Left (-1) or right (1) of the light"
+  param gap = 14 mm in 8..24 mm "Width of the light"
+  // rough: thought to be 12 mm, measure the shelf first
+  param thick = 12 mm in 10..20 mm "Shelf thickness"
+  param pad: count = 1 in 0..1 "Touch pocket"
+  sketch face_plan on xz(30 mm) { outline = rect(width, height, center: [side * (gap + width) / 2, low + height / 2]) }
+  board = extrude(face_plan, thick)
+  // Just breaks the sharp edges
+  soft_edges = chamfer(edges(board.front, board.sides), 1 mm)
+  // Thins the oak from behind so touch works through it
+  touch_pocket = hole(board.back, at: [-side * (gap + width) / 2 + pad * 20.5 mm, pad * 100 mm], d: 32 mm, depth: 1 mm + pad * (thick - 5 mm))
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

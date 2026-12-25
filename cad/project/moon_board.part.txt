@@ -1,0 +1,20 @@
+partdown 3
+part "Moon disc" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c39a63"
+  made by saw then router then grind
+  or made by cnc_router
+  param size = 300 mm in 290..420 mm "Disc diameter"
+  // rough: thought to be 12 mm, measure the shelf first
+  param thick = 12 mm in 10..20 mm "Shelf thickness"
+  param bevel = 7 mm in 0..9 mm "Bevel on the back edge"
+  param skin = 4 mm in 3..6 mm "Oak left over the touch pad"
+  // A round cut from one shelf
+  sketch face_plan on xz(30 mm) { outline = circle(d: size) }
+  board = extrude(face_plan, thick)
+  // Bevelled behind, so only a thin edge shows
+  back_bevel = chamfer(edges(board.back, board.sides), bevel)
+  // Thins the oak from behind so touch works through it
+  touch_pocket = hole(board.back, at: [0, 90 mm], d: 32 mm, depth: thick - skin)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

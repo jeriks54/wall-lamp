@@ -1,0 +1,599 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "about": "All six lamps, one at a time: slide Lamp from 1 to 6.",
+ "floor": {
+  "material": "floorboards",
+  "z": 0
+ },
+ "place": {
+  "sky": "evening",
+  "walls": {
+   "x": [
+    "-2.7 m",
+    "2.7 m"
+   ],
+   "y": [
+    "-4.5 m",
+    0
+   ],
+   "high": "2.6 m",
+   "material": "plaster",
+   "color": "#e9e5dc"
+  }
+ },
+ "room": {
+  "size": [
+   "5.4 m",
+   "4.5 m",
+   "2.6 m"
+  ],
+  "at": [
+   0,
+   "-2.25 m"
+  ],
+  "color": "#e9e5dc"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   "(1000 mm) * max(0, 1 - abs(lamp - 1)) + (600 mm) * max(0, 1 - abs(lamp - 2)) + (200 mm) * max(0, 1 - abs(lamp - 3)) + (-250 mm) * max(0, 1 - abs(lamp - 4)) + (-630 mm) * max(0, 1 - abs(lamp - 5)) + (-980 mm) * max(0, 1 - abs(lamp - 6))",
+   0,
+   "1300 mm"
+  ],
+  "finish": {
+   "seam_diffuser": "frosted",
+   "fins_diffuser_low": "frosted",
+   "fins_diffuser_top": "frosted"
+  }
+ },
+ "props": {
+  "sofa": {
+   "model": "sofa",
+   "at": [
+    0,
+    "-480 mm",
+    0
+   ],
+   "fixed": true
+  },
+  "table": {
+   "model": "nightstand",
+   "at": [
+    "1450 mm",
+    0,
+    0
+   ],
+   "fixed": true
+  },
+  "vase": {
+   "model": "vase",
+   "at": [
+    "1450 mm",
+    "-210 mm",
+    "552 mm"
+   ]
+  },
+  "plant": {
+   "model": "plant",
+   "at": [
+    "-1550 mm",
+    "-350 mm",
+    0
+   ],
+   "fixed": true
+  },
+  "label": {
+   "fixed": true,
+   "ghost": true,
+   "at": [
+    0,
+    "-4 mm",
+    "1130 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "260 mm",
+      "60 mm",
+      "4 mm"
+     ],
+     "round": "2 mm",
+     "color": "#e9e5dc",
+     "ink": "#4a4038"
+    }
+   ]
+  }
+ },
+ "sliders": [
+  {
+   "name": "Lamp 1 to 6",
+   "id": "lamp",
+   "range": [
+    1,
+    6
+   ],
+   "value": 1,
+   "step": 1
+  },
+  {
+   "name": "Warmth",
+   "id": "warmth",
+   "range": [
+    1800,
+    6500
+   ],
+   "value": 2700,
+   "step": 100,
+   "unit": "K"
+  },
+  {
+   "name": "Brightness",
+   "id": "dim",
+   "range": [
+    5,
+    100
+   ],
+   "value": 70,
+   "step": 5,
+   "unit": "%"
+  }
+ ],
+ "electronics": {
+  "loop": {
+   "rayTraced": "on > 0"
+  },
+  "outputs": [
+   {
+    "change": "horizon_board",
+    "when": "abs(lamp - 1) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "horizon_mount",
+    "when": "abs(lamp - 1) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "horizon_leds",
+    "when": "abs(lamp - 1) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "change": "tall_board",
+    "when": "abs(lamp - 2) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "tall_mount",
+    "when": "abs(lamp - 2) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "tall_leds",
+    "when": "abs(lamp - 2) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "change": "dawn_board",
+    "when": "abs(lamp - 3) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "dawn_mount",
+    "when": "abs(lamp - 3) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "dawn_leds",
+    "when": "abs(lamp - 3) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "change": "moon_disc",
+    "when": "abs(lamp - 4) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "moon_mount_low",
+    "when": "abs(lamp - 4) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "moon_mount_top",
+    "when": "abs(lamp - 4) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "moon_leds",
+    "when": "abs(lamp - 4) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "change": "seam_wide",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "seam_narrow",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "seam_mount_low",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "seam_mount_top",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "seam_diffuser",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "seam_leds",
+    "when": "abs(lamp - 5) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "change": "fin_1",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fin_2",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fin_3",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fin_4",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fin_5",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fin_6",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_mount_low",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_diffuser_low",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_mount_top",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_diffuser_top",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_plate",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0
+   },
+   {
+    "change": "fins_leds",
+    "when": "abs(lamp - 6) > 0.5",
+    "opacity": 0,
+    "scale": 0.002,
+    "shift": [
+     0,
+     "400 mm",
+     0
+    ]
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 1) < 0.5",
+    "text": "1 Horizon"
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 2) < 0.5",
+    "text": "2 Tall"
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 3) < 0.5",
+    "text": "3 Dawn"
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 4) < 0.5",
+    "text": "4 Moon"
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 5) < 0.5",
+    "text": "5 Seam"
+   },
+   {
+    "screen": "label",
+    "when": "abs(lamp - 6) < 0.5",
+    "text": "6 Fins"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "All six",
+   "duration": "7 s",
+   "expect": [],
+   "lights": {
+    "flat": {
+     "on": [
+      "horizon_leds",
+      "tall_leds"
+     ],
+     "lm": "1.5 * dim / 100 * (740 * max(0, 1 - abs(lamp - 1)) + 740 * max(0, 1 - abs(lamp - 2)))",
+     "kelvin": "warmth"
+    },
+    "dawn": {
+     "on": [
+      "dawn_leds"
+     ],
+     "lm": "dim / 100 * (370 * max(0, 1 - abs(lamp - 3)))",
+     "kelvin": "warmth"
+    },
+    "moon": {
+     "on": [
+      "moon_leds"
+     ],
+     "lm": "dim / 100 * (800 * max(0, 1 - abs(lamp - 4)))",
+     "kelvin": "warmth"
+    },
+    "seam": {
+     "on": [
+      "seam_leds"
+     ],
+     "lm": "dim / 100 * (280 * max(0, 1 - abs(lamp - 5)))",
+     "kelvin": "warmth"
+    },
+    "fins": {
+     "on": [
+      "fins_leds"
+     ],
+     "lm": "dim / 100 * (790 * max(0, 1 - abs(lamp - 6)))",
+     "kelvin": "warmth"
+    }
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "horizon_profile",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "horizon_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "horizon_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "horizon_controller",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "tall_profile",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "tall_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "tall_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "tall_controller",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "dawn_profile",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "dawn_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "dawn_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "dawn_controller",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "moon_profile",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "moon_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "moon_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "moon_controller",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "seam_profile",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "seam_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "seam_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "seam_controller",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "fins_driver",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "fins_mains",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.01 s",
+     "change": "fins_controller",
+     "opacity": 0
+    },
+    {
+     "t": "1 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "Switch on"
+    },
+    {
+     "t": "6 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 0,
+     "button": "Switch off"
+    }
+   ],
+   "camera": {
+    "from": [
+     "-18 deg",
+     "6 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "1300 mm"
+    ],
+    "span": "1750 mm"
+   },
+   "readouts": [
+    {
+     "name": "At your book",
+     "lux": [
+      0,
+      "-800 mm",
+      "700 mm"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Dawn mount" {
+  material "PETG"
+  color "#f4f3ef"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  param wall = 3 mm in 2..4 mm "Wall thickness"
+  // A wedge that sets the lean, with one lit slope on top
+  sketch side_view on yz(-143 mm) { section = polygon([[0, -66 mm], [0, 50 mm], [-48.728 mm, 72 mm], [-11.751 mm, -66 mm]]) }
+  tray = extrude(side_view, 286 mm)
+  hollow = shell(open: tray.side(section.edge[2]), wall: wall)
+  // Solid posts that carry the board's screws
+  sketch post_plan on xz(1 mm) { posts = repeat(circle(d: 9 mm), at: [[-132.5 mm, 34 mm], [132.5 mm, 34 mm], [-132.5 mm, -48 mm], [132.5 mm, -48 mm]]) }
+  posts = extrude(post_plan, 70 mm)
+  // Trims the posts to the lean of the board
+  sketch trim_plan on yz { keep_section = polygon([[0, -66 mm], [0, 50 mm], [-48.728 mm, 72 mm], [-11.751 mm, -66 mm]]) }
+  trim = cut(trim_plan, outside: true)
+  screws = hole(tray.back, at: [[-132.5 mm, 34 mm], [132.5 mm, 34 mm], [-132.5 mm, -48 mm], [132.5 mm, -48 mm]], d: 4.2 mm, counterbore_d: 8.5 mm, counterbore_depth: 5 mm)
+  // Hangs on two wall screws
+  sketch key_plan on xz { keys = repeat(circle(d: 9 mm) + slot(from: [0, 0], to: [0, 5 mm], width: 4.5 mm), at: [[-100 mm, 36 mm], [100 mm, 36 mm]]) }
+  keyholes = cut(key_plan)
+  // The lamp cable leaves underneath
+  sketch cable_plan on xy(-56 mm) { hole = circle(d: 5.5 mm, center: [-118 mm, -6.2 mm]) }
+  cable_hole = cut(cable_plan, depth: 20 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
